@@ -1,6 +1,6 @@
 import path from 'node:path';
 import express from 'express';
-import { apiLimiter, corsMiddleware, helmetMiddleware, noStoreWhenLoggedIn, trustProxyHops } from './security.js';
+import helmet from 'helmet';
 import { sessionMiddleware } from './session.js';
 import { authRouter } from './routes/auth.routes.js';
 import { eventsRouter } from './routes/events.routes.js';
@@ -13,35 +13,25 @@ import { UPLOADS_DIR } from './utils/uploads.js';
 
 export const app = express();
 
-// Only behind a proxy such as Render's load balancer. See trustProxyHops in security.js.
-if (trustProxyHops !== null) {
-  app.set('trust proxy', trustProxyHops);
-}
-
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
 // Everything in app.locals is available inside every template.
 app.locals.formatEventDate = formatEventDate;
 
 // Order matters: Express runs middleware and routes top to bottom.
-// Body parsers come before the routes, or req.body is undefined.
+// helmet goes first, so every response gets its security headers, even an error.
+// It adds headers that make the browser stricter, and removes X-Powered-By: Express.
+app.use(helmet());
 app.use(requestLogger);
-// Security headers first, so every response gets them: pages, JSON, static files and errors.
-app.use(helmetMiddleware);
-// CORS and the general rate limit only apply to the JSON API. Both run before the body is read,
-// so a blocked request costs as little as possible.
-app.use('/api', corsMiddleware);
-app.use('/api', apiLimiter);
-// No event, login or form needs more than a few kilobytes. The default limit is 100kb; a smaller one
-// means a client can't make the server read and parse large bodies. Too large gets a 413.
+// Body parsers come before the routes, or req.body is undefined.
+// 10kb is plenty for an event or a login. A bigger body gets a 413 before any route runs.
 app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ extended: false, limit: '10kb', parameterLimit: 50 }));
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.static(path.join(import.meta.dirname, '..', 'public')));
 app.use('/uploads', express.static(UPLOADS_DIR));
-// After the static files, so a request for a CSS file or an image doesn't load a session from the database.
+// After the static files, so loading a CSS file or an image doesn't look up a session.
 // Before the routes, so they can read and write req.session.
 app.use(sessionMiddleware);
-app.use(noStoreWhenLoggedIn);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

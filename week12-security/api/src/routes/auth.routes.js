@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import { login, logout, me, register } from '../controllers/auth.controller.js';
 import { requireAuth } from '../middleware/require-auth.js';
-import { authLimiter } from '../security.js';
+import { loginLimiter } from '../middleware/rate-limit.js';
 
 // Mounted at /api/auth in app.js.
 export const authRouter = Router();
 
-// Only the two routes that check a password or create an account are limited to 10 attempts.
-// GET /me runs on every page load of the web app, so limiting it would log people out of the header.
-authRouter.post('/register', authLimiter, register);
-authRouter.post('/login', authLimiter, login);
+// loginLimiter runs first. It counts the try, and answers 429 once there have been too many.
+authRouter.post('/register', loginLimiter, register);
+authRouter.post('/login', loginLimiter, login);
 authRouter.post('/logout', logout);
+// requireAuth runs first. It answers 401, or puts the user in req.user and calls me().
 authRouter.get('/me', requireAuth, me);

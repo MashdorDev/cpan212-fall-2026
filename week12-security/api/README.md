@@ -1,39 +1,64 @@
-# Week 12: Campus Events API, hardened
+# Week 12: Campus Events API, with security settings
 
-The Week 11 API with security headers, rate limits, a CORS allowlist, body limits and an upload check. See the week README (`../README.md`) for what changed, why, and the security tests.
+The Week 11 API with helmet, a rate limit on register and login, and a 10kb limit on request bodies. The week README (`../README.md`) has the demo accounts.
 
 ## Run it
 
 ```bash
 npm install
 cp .env.example .env
-npm run generate-secret
-# paste the output into SESSION_SECRET in .env, and set MONGODB_URI
+# edit .env and set MONGODB_URI and SESSION_SECRET
 npm run seed
 npm run dev
 ```
 
-## Scripts
+`npm run seed` empties the users, events and RSVPs, then inserts two demo users, eight events and five RSVPs.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the API and restarts it when you save a file |
-| `npm start` | Starts the API once |
-| `npm run seed` | Deletes users, events and RSVPs, then inserts the demo data |
-| `npm run generate-secret` | Prints a random value for `SESSION_SECRET` |
-| `node examples/jwt-with-jose.js` | JWTs with `jose` (from Week 11) |
-| `node --env-file=.env examples/injection-demo.js` | Why `sanitizeFilter` is on (from Week 10) |
-| `node --env-file=.env examples/native-driver.js` | The `mongodb` driver without Mongoose (from Week 9) |
+## Try it with curl
+
+Run these in Git Bash.
+
+The security headers. `X-Powered-By` is gone, and `Content-Security-Policy`, `X-Content-Type-Options` and `Strict-Transport-Security` are there:
+
+```bash
+curl -I http://localhost:4000/api/health
+```
+
+The login rate limit. Tries 1 to 5 answer 401 and the 6th answers 429:
+
+```bash
+for i in 1 2 3 4 5 6; do
+  curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d '{"email":"ava@example.com","password":"wrong"}'
+done
+```
+
+Restart the API to start the count over.
+
+The body limit. A 20kb body answers 413:
+
+```bash
+node -e "console.log(JSON.stringify({ title: 'x'.repeat(20000) }))" > big.json
+curl -i -X POST http://localhost:4000/api/events -H "Content-Type: application/json" --data-binary @big.json
+rm big.json
+```
+
+The Week 11 login requests still work:
+
+```bash
+curl -i -c ava.txt -X POST http://localhost:4000/api/auth/login -H "Content-Type: application/json" -d '{"email":"ava@example.com","password":"campus-demo-ava"}'
+curl -i -b ava.txt http://localhost:4000/api/auth/me
+curl -i -b ava.txt -X POST http://localhost:4000/api/auth/logout
+```
+
+Delete `ava.txt` when you're done: it holds a working login.
 
 ## Files to look at
 
 | File | What it shows |
 |---|---|
-| `src/security.js` | helmet and the CSP, `cors` with an allowlist, `rateLimit` with `limit` and `standardHeaders`, `TRUST_PROXY`, `no-store` |
-| `src/app.js` | The order the security middleware runs in, and `express.json({ limit: '10kb' })` |
-| `src/routes/auth.routes.js` | Which routes get the login limiter, and why `/me` doesn't |
-| `src/middleware/upload-image.js` | Checking the first bytes of an upload |
-| `public/js/events-page.js` | The script that used to be inline in `public/index.html` |
-| `scripts/generate-secret.js` | `randomBytes(32).toString('base64')` |
-
-The routes are the same as Week 11.
+| `src/app.js` | `app.use(helmet())` first, and `limit: '10kb'` on both body parsers |
+| `src/middleware/rate-limit.js` | `rateLimit()` with `windowMs`, `limit` and a JSON `message` |
+| `src/routes/auth.routes.js` | `loginLimiter` on register and login |
+| `src/middleware/error-handler.js` | 413 for a body over the limit |
+| `public/js/events-page.js` | The script that used to be inside `public/index.html`, moved out because helmet blocks inline scripts |
+| `src/session.js` | The API won't start without `SESSION_SECRET` (from Week 11) |

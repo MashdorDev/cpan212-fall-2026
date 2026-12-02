@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+  </defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#222">What app.use(helmet()) changes</text>
+  <text x="480" y="64" text-anchor="middle" font-size="17" fill="#444">curl -I http://localhost:4000/api/health, before and after step 1b</text>
+
+  <!-- before -->
+  <rect x="20" y="90" width="300" height="300" rx="10" fill="#f5f5f5" stroke="#999999" stroke-width="2"/>
+  <text x="170" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#333">Before</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="14" fill="#333">
+    <text x="40" y="156">HTTP/1.1 200 OK</text>
+    <text x="40" y="184" fill="#c62828" font-weight="700">X-Powered-By: Express</text>
+    <text x="40" y="212">Content-Type: ...</text>
+    <text x="40" y="240">Content-Length: ...</text>
+  </g>
+  <text x="40" y="290" font-size="14" fill="#555">Tells anyone the server runs</text>
+  <text x="40" y="310" font-size="14" fill="#555">Express, and nothing tells the</text>
+  <text x="40" y="330" font-size="14" fill="#555">browser to be careful.</text>
+
+  <line x1="330" y1="240" x2="372" y2="240" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- after -->
+  <rect x="380" y="90" width="560" height="300" rx="10" fill="#f6fbf6" stroke="#2f7d32" stroke-width="2"/>
+  <text x="660" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5c22">After: the headers that matter, and what each tells the browser</text>
+
+  <g font-size="14">
+    <text x="400" y="156" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#1f5c22">Content-Security-Policy</text>
+    <text x="400" y="176" fill="#333">Run scripts only from this site's own files. A script typed into the page is blocked.</text>
+
+    <text x="400" y="210" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#1f5c22">X-Content-Type-Options: nosniff</text>
+    <text x="400" y="230" fill="#333">Don't guess what a file is. A text file can't pretend to be a script.</text>
+
+    <text x="400" y="264" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#1f5c22">X-Frame-Options: SAMEORIGIN</text>
+    <text x="400" y="284" fill="#333">Other sites can't show this page inside theirs to trick clicks.</text>
+
+    <text x="400" y="318" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#1f5c22">Strict-Transport-Security</text>
+    <text x="400" y="338" fill="#333">Once deployed, always use HTTPS for this site.</text>
+
+    <text x="400" y="372" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#c62828" text-decoration="line-through">X-Powered-By: Express</text>
+    <text x="590" y="372" fill="#333">removed</text>
+  </g>
+</svg>
