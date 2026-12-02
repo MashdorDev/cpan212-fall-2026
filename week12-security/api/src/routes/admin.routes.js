@@ -10,14 +10,12 @@ import {
 } from '../controllers/admin.controller.js';
 import { requireAdminLogin } from '../middleware/require-auth.js';
 import { uploadImage } from '../middleware/upload-image.js';
-import { authLimiter } from '../security.js';
 
 // Mounted at /admin in app.js. These routes send HTML pages, not JSON.
 export const adminRouter = Router();
 
 adminRouter.get('/login', loginPage);
-// The same limiter object as the API login, so both forms share one count of 10 attempts per IP address.
-adminRouter.post('/login', authLimiter, loginFromForm);
+adminRouter.post('/login', loginFromForm);
 adminRouter.post('/logout', logoutFromForm);
 
 // Every admin route below this line needs a logged-in user. Routes above it don't.

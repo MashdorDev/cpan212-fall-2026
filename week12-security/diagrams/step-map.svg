@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker>
+  </defs>
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#222">Where tonight's 3 steps go</text>
+  <text x="480" y="62" text-anchor="middle" font-size="17" fill="#444">Each request passes these checks before it reaches a route. The purple numbers are the steps.</text>
+
+  <!-- browser -->
+  <rect x="20" y="130" width="110" height="80" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="2"/>
+  <text x="75" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#333">Browser</text>
+  <text x="75" y="188" text-anchor="middle" font-size="13" fill="#555">or curl</text>
+  <line x1="130" y1="170" x2="172" y2="170" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- express frame -->
+  <rect x="180" y="84" width="760" height="292" rx="10" fill="#f6fbf6" stroke="#2f7d32" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="560" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5c22">Express API, port 4000, top to bottom in app.js</text>
+
+  <!-- helmet -->
+  <rect x="200" y="135" width="160" height="70" rx="8" fill="#e5f3e6" stroke="#2f7d32" stroke-width="2"/>
+  <text x="280" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5c22">helmet()</text>
+  <text x="280" y="186" text-anchor="middle" font-size="13" fill="#1f5c22">adds safety headers</text>
+  <line x1="360" y1="170" x2="392" y2="170" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- body limit -->
+  <rect x="400" y="135" width="160" height="70" rx="8" fill="#e5f3e6" stroke="#2f7d32" stroke-width="2"/>
+  <text x="480" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5c22">express.json()</text>
+  <text x="480" y="186" text-anchor="middle" font-size="13" fill="#1f5c22">limit: '10kb'</text>
+  <line x1="560" y1="170" x2="592" y2="170" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- limiter -->
+  <rect x="600" y="135" width="160" height="70" rx="8" fill="#e5f3e6" stroke="#2f7d32" stroke-width="2"/>
+  <text x="680" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5c22">loginLimiter</text>
+  <text x="680" y="186" text-anchor="middle" font-size="13" fill="#1f5c22">register and login only</text>
+  <line x1="760" y1="170" x2="792" y2="170" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- routes -->
+  <rect x="800" y="135" width="120" height="70" rx="8" fill="#e5f3e6" stroke="#2f7d32" stroke-width="2"/>
+  <text x="860" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5c22">routes</text>
+  <text x="860" y="186" text-anchor="middle" font-size="13" fill="#1f5c22">from Week 11</text>
+
+  <!-- stop answers -->
+  <line x1="480" y1="205" x2="480" y2="262" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="405" y="270" width="150" height="62" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+  <text x="480" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#8e1c1c">413</text>
+  <text x="480" y="318" text-anchor="middle" font-size="13" fill="#8e1c1c">body over 10kb</text>
+
+  <line x1="680" y1="205" x2="680" y2="262" stroke="#c62828" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="605" y="270" width="150" height="62" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+  <text x="680" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#8e1c1c">429</text>
+  <text x="680" y="318" text-anchor="middle" font-size="13" fill="#8e1c1c">6th try in 15 minutes</text>
+
+  <text x="280" y="236" text-anchor="middle" font-size="13" fill="#555">on every answer,</text>
+  <text x="280" y="254" text-anchor="middle" font-size="13" fill="#555">even a 413 or 429</text>
+
+  <!-- step badges -->
+  <g font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="360" cy="135" r="15" fill="#6a3fb5"/><text x="360" y="140">1</text>
+    <circle cx="560" cy="135" r="15" fill="#6a3fb5"/><text x="560" y="140">3</text>
+    <circle cx="760" cy="135" r="15" fill="#6a3fb5"/><text x="760" y="140">2</text>
+  </g>
+</svg>
