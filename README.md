@@ -49,7 +49,8 @@ To try an API, open its `GET` routes in your browser and use `curl` for everythi
 | `week10-mongoose-queries-codealong/` | The same project with the queries, indexes and RSVPs left as small numbered steps to type in class |
 | `week11-auth/` | Accounts: hashed passwords, sessions stored in MongoDB, protected routes and pages, organizer-only edits, a JWT example |
 | `week11-auth-codealong/` | The same project with the User model, sessions, register, login and the organizer checks left as small numbered steps to type in class |
-| `week12-security/` | Hardening: helmet and a CSP, rate limits, CORS allowlist, upload checks, a security checklist, local HTTPS notes |
+| `week12-security/` | Security settings: helmet and its Content Security Policy, a login rate limit, a 10kb body limit, and checking git for secrets |
+| `week12-security-codealong/` | The same project with helmet, the login limit and the body limit left as small numbered steps to type in class |
 | `week13-deployment/` | Ready to deploy: health check, graceful shutdown, `render.yaml`, Vercel settings and step-by-step deploy notes |
 
 A folder ending in `-codealong` is the version we type together in class. It is the same project as the week folder next to it, with the code we write in class replaced by numbered `// TODO (you): STEP N` comments and a README listing the steps. It runs from the first minute, and the week folder beside it is the finished answer.
