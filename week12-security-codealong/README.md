@@ -35,7 +35,7 @@ Open http://localhost:3000/events and log in as `ava@example.com` / `campus-demo
 ## The steps
 
 - [ ] **Step 1**, `api/src/app.js` and `api/public/index.html` (1a to 1c): helmet's security headers, and why the page's inline script has to move into a file.
-- [ ] **Step 2**, `api/src/middleware/rate-limit.js` and `api/src/routes/auth.routes.js` (2a to 2c): 5 login tries every 15 minutes, then 429.
+- [ ] **Step 2**, `api/src/middleware/rate-limit.js` and `api/src/routes/auth.routes.js` (2a to 2c): 5 failed login tries every 15 minutes, then 429.
 - [ ] **Step 3**, `api/src/app.js` and `api/src/middleware/error-handler.js` (3a and 3b): bodies over 10kb get a 413.
 - [ ] **Step 4**, no code: check that `.env` is ignored and that no secret is in your git history.
 
