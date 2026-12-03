@@ -59,6 +59,7 @@ Delete `ava.txt` when you're done: it holds a working login.
 | `src/app.js` | `app.use(helmet())` first, and `limit: '10kb'` on both body parsers |
 | `src/middleware/rate-limit.js` | `rateLimit()` with `windowMs`, `limit` and a JSON `message` |
 | `src/routes/auth.routes.js` | `loginLimiter` on register and login |
+| `src/routes/admin.routes.js` | `loginLimiter` on the admin login form |
 | `src/middleware/error-handler.js` | 413 for a body over the limit |
 | `public/js/events-page.js` | The script that used to be inside `public/index.html`, moved out because helmet blocks inline scripts |
 | `src/session.js` | The API won't start without `SESSION_SECRET` (from Week 11) |
