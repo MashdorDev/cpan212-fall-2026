@@ -49,6 +49,8 @@ The passwords are fake and only exist in your own database.
 | `api/public/index.html`, `api/public/js/events-page.js` | The page's inline script moved into a file, because helmet's Content Security Policy blocks inline scripts |
 | `api/src/middleware/rate-limit.js` | New. `loginLimiter`: 5 failed tries per IP address every 15 minutes, then 429 |
 | `api/src/routes/auth.routes.js` | `loginLimiter` on register and login |
+| `api/src/routes/admin.routes.js` | `loginLimiter` on the admin login form too |
+| `api/src/app.js` | `trust proxy`, so each browser behind the web app gets its own count |
 | `api/src/middleware/error-handler.js` | 413 with a clear message for a body over 10kb |
 | `api/package.json` | `helmet` and `express-rate-limit` |
 
