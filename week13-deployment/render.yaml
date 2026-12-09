@@ -1,5 +1,5 @@
 # Render Blueprint for the Campus Events API. Field names checked against https://render.com/docs/blueprint-spec
-# on 2026-09-11. See docs/deploy.md for the steps.
+# on 2026-09-11. The deploy steps are on the Week 13 lesson page.
 #
 # Render looks for render.yaml at the root of the repository. This file lives in week13-deployment/, so when you
 # create the Blueprint, type week13-deployment/render.yaml in the Blueprint Path field. In your own project,
@@ -25,15 +25,13 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      # Render's load balancer is one proxy in front of the app. See src/security.js.
-      - key: TRUST_PROXY
-        value: "1"
       - key: HOLIDAY_API_BASE_URL
         value: https://date.nager.at/api/v3
       # sync: false means "ask for the value in the dashboard when the Blueprint is created, and never store it
       # in this file". Secrets must never be committed.
       - key: MONGODB_URI
         sync: false
-      # Paste the output of npm run generate-secret. (generateValue: true would make Render create one instead.)
+      # Paste the output of node -e "console.log(crypto.randomBytes(32).toString('base64'))".
+      # (generateValue: true would make Render create one instead.)
       - key: SESSION_SECRET
         sync: false
