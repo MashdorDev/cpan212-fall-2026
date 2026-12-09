@@ -31,14 +31,15 @@ app.listen(port, (error) => {
 });
 
 // TODO STEP 2c: write shutDown
-// Stops taking new requests, lets the ones in progress finish, then closes the database connection.
+// Stops taking new requests. Once the ones in progress finish, closes the database connection and exits.
 // Type under this comment:
 //
-//   async function shutDown() {
+//   function shutDown() {
 //     console.log('Shutting down...');
-//     server.close();
-//     await mongoose.connection.close();
-//     process.exit(0);
+//     server.close(async () => {
+//       await mongoose.connection.close();
+//       process.exit(0);
+//     });
 //   }
 //
 // Check: npm run dev restarts with no error. Nothing calls shutDown yet: Step 2d does.
@@ -51,5 +52,5 @@ app.listen(port, (error) => {
 //   process.on('SIGTERM', shutDown);
 //   process.on('SIGINT', shutDown);
 //
-// Check: press Ctrl+C in Terminal 1. It prints "Shutting down..." before the prompt comes back.
+// Check: press Ctrl+C in Terminal 1. It prints "Shutting down..." and the prompt comes back within a few seconds.
 // Then start it again with npm run dev.

@@ -18,12 +18,13 @@ const server = app.listen(port, (error) => {
   console.log('Campus Events API running at http://localhost:' + port);
 });
 
-// Stops taking new requests, lets the ones in progress finish, then closes the database connection.
-async function shutDown() {
+// Stops taking new requests. Once the ones in progress finish, closes the database connection and exits.
+function shutDown() {
   console.log('Shutting down...');
-  server.close();
-  await mongoose.connection.close();
-  process.exit(0);
+  server.close(async () => {
+    await mongoose.connection.close();
+    process.exit(0);
+  });
 }
 
 // Render sends SIGTERM before it replaces or stops the instance.
