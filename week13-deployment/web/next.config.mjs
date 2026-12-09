@@ -1,31 +1,27 @@
-// Vercel sets VERCEL=1 during its builds. The rewrites below are written into the build output, so on Vercel
-// API_ORIGIN has to be set before the build. Without it every /api request would go to localhost, which doesn't
-// exist on Vercel's servers. Failing the build shows the problem in the build log instead of as broken pages.
-if (process.env.VERCEL && !process.env.API_ORIGIN) {
-  throw new Error('API_ORIGIN is not set. Add it under Environment Variables in the Vercel project settings, then redeploy.');
+// Where the Express API runs. The value comes from web/.env on your computer,
+// and from the project's Environment Variables on Vercel.
+let API_ORIGIN = process.env.API_ORIGIN;
+if (!API_ORIGIN) {
+  // next build sets NODE_ENV to production. Without this check, a deployed app would quietly
+  // send every /api request to localhost:4000, which doesn't exist on Vercel.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('API_ORIGIN is not set. On Vercel, add it under Settings > Environment Variables, then redeploy.');
+  }
+  API_ORIGIN = 'http://localhost:4000';
 }
-
-const API_ORIGIN = process.env.API_ORIGIN ?? 'http://localhost:4000';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Stops `next dev` from writing AGENTS.md and CLAUDE.md (instructions for AI coding tools) into the project.
   agentRules: false,
 
-  // The browser only talks to Next.js. A request to /api/events on localhost:3000 is forwarded
-  // by the Next.js server to the Express API, so the browser never makes a cross-origin request
-  // and cookies set by the API stay first-party.
+  // The browser only talks to Next.js on port 3000. When it asks for /api/events,
+  // the Next.js server passes the request on to the Express API on port 4000.
   async rewrites() {
     return [
       {
         source: '/api/:path*',
-        destination: `${API_ORIGIN}/api/:path*`,
-      },
-      // Images uploaded through the admin form are saved as /uploads/<file> on the API.
-      // Forwarding the same path lets <img src="/uploads/..."> work on the Next.js site.
-      {
-        source: '/uploads/:path*',
-        destination: `${API_ORIGIN}/uploads/:path*`,
+        destination: API_ORIGIN + '/api/:path*',
       },
     ];
   },
