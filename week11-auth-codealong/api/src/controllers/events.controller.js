@@ -140,15 +140,7 @@ export async function createEvent(req, res) {
     location: req.body.location,
     startsAt: req.body.startsAt,
     capacity: req.body.capacity,
-    // TODO STEP 6b: you are the organizer
-    // Try it first: log in, open http://localhost:3000/events/new and create an event.
-    // It says "Validation failed": the schema needs an organizer (step 1e) and nobody sends one.
-    // The organizer comes from the session, never from the body, so nobody can create an event in
-    // someone else's name. Type under this comment:
-    //
-    //   organizer: req.user._id,
-    //
-    // Check: create the event again. It opens.
+    organizer:req.user._id,
   });
 
   res.location('/api/events/' + event.id);
@@ -173,13 +165,7 @@ export async function updateEvent(req, res) {
 
   // Answers 404 for a bad id or an event that doesn't exist.
   const existing = await findEventOr404(req.params.id);
-  // TODO STEP 6d: only the organizer can change it
-  // Type under this comment:
-  //
-  //   checkOrganizer(existing, req.user);
-  //
-  // Check: the PATCH curl commands in README.md. Logged in as Sam, changing Ava's event: 403.
-  // As Ava: 200.
+  checkOrganizer(existing, req.user);
 
   // returnDocument: 'after' sends back the event with the changes (the default is the old version).
   // runValidators: true checks the schema rules. Updates skip them unless you ask.
@@ -192,12 +178,7 @@ export async function updateEvent(req, res) {
 
 export async function deleteEvent(req, res) {
   const event = await findEventOr404(req.params.id);
-  // TODO STEP 6e: only the organizer can delete it
-  // Type under this comment:
-  //
-  //   checkOrganizer(event, req.user);
-  //
-  // Check: the DELETE curl command in README.md as Sam on Ava's event: 403, and the event is still there.
+  checkOrganizer(event, req.user);
   await event.deleteOne();
   // MongoDB doesn't delete the RSVPs that point to this event. We do it ourselves.
   await Rsvp.deleteMany({ event: event._id });

@@ -9,23 +9,6 @@ const DUPLICATE_KEY = 11000;
 export async function createRsvp(req, res) {
   const event = await findEventOr404(req.params.id);
 
-  // TODO STEP 7b: RSVP as the logged-in user
-  // Try it first: log in and press RSVP on any event. It says "Validation failed (HTTP 400)":
-  // the web app doesn't send a name and email any more. The API already knows who you are.
-  // Taking them from req.user means nobody can RSVP in someone else's name.
-  // Replace the lines from "if (!req.body)" down to "await rsvp.validate();" with:
-  //
-  //   const rsvp = new Rsvp({
-  //     event: event._id,
-  //     name: req.user.name,
-  //     email: req.user.email,
-  //   });
-  //
-  // Check: press RSVP. "You're on the list" (HTTP 201), and the spots go up by one. Press it again: 409.
-  if (!req.body) {
-    throw new HttpError(400, 'Validation failed', { body: 'Send a JSON object' });
-  }
-
   const rsvp = new Rsvp({
     event: event._id,
     name: req.body.name,
@@ -64,14 +47,7 @@ export async function createRsvp(req, res) {
 
 export async function listRsvps(req, res) {
   const event = await findEventOr404(req.params.id);
-  // TODO STEP 7c: only the organizer sees who is coming
-  // The list has every attendee's email address. Type under this comment:
-  //
-  //   checkOrganizer(event, req.user);
-  //
-  // Check: the RSVP list curl commands in README.md. Logged out: 401. As Sam on Ava's event: 403.
-  // As Ava: the list, with each event's title filled in by populate().
-
+  checkOrganizer(event, req.user);
   // populate() runs a second query. It swaps each RSVP's event id for that event's title and startsAt.
   const rsvps = await Rsvp.find({ event: event._id }).sort({ createdAt: 1 }).populate('event', 'title startsAt');
   res.json({ data: rsvps });
