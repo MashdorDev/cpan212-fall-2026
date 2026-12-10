@@ -1,6 +1,6 @@
 # Week 13: Deployment
 
-The Week 12 app, ready to put online: the API goes on Render, the Next.js app goes on Vercel. Three small changes make it safer to deploy, and `render.yaml` describes the Render service. The deploy steps are on the Week 13 lesson page.
+The Week 12 app, ready to put online: the API goes on Render, the Next.js app goes on Vercel. Three small changes make it safer to deploy, and `render.yaml` describes the Render service. The deploy steps are on the [Week 13 lesson page](https://docs.dorzairi.com/docs/b24d6b43-f434-4dd8-be24-121197d85d58/).
 
 This is the finished version. In class, open [`../week13-deployment-codealong`](../week13-deployment-codealong) instead.
 
@@ -9,6 +9,8 @@ This is the finished version. In class, open [`../week13-deployment-codealong`](
 | `api/` | The Express API (port 4000) |
 | `web/` | The Next.js app (port 3000) |
 | `render.yaml` | Render Blueprint for the API |
+| `diagrams/` | Drawings used on the lesson page |
+| `screenshots/` | The Vercel import screens, step by step |
 
 ## Run it on your computer first
 
