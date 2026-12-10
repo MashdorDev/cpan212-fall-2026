@@ -1,11 +1,6 @@
 import path from 'node:path';
 import express from 'express';
-// TODO STEP 1a: import mongoose
-// The health check in Step 1b asks mongoose if the database is connected. Type under this comment:
-//
-//   import mongoose from 'mongoose';
-//
-// Check: npm run dev restarts with no error in Terminal 1.
+import mongoose from 'mongoose';
 import helmet from 'helmet';
 import { sessionMiddleware } from './session.js';
 import { authRouter } from './routes/auth.routes.js';
@@ -48,19 +43,13 @@ app.use(sessionMiddleware);
 // Render only switches traffic to a new deploy when this answers 2xx, so a deploy with a broken
 // MONGODB_URI never replaces a working one. It's also the URL to open to wake a sleeping free instance.
 app.get('/api/health', (req, res) => {
-  // TODO STEP 1b: check the database in /api/health
-  // readyState 1 means connected. Replace the line below with:
-  //
-  //   if (mongoose.connection.readyState !== 1) {
-  //     res.status(503).json({ status: 'error', database: 'disconnected' });
-  //     return;
-  //   }
-  //   res.json({ status: 'ok', database: 'connected' });
-  //
-  // Check: in Git Bash, curl -i http://localhost:4000/api/health
-  // 200 OK and {"status":"ok","database":"connected"}.
-  res.json({ status: 'ok' });
+  if(mongoose.connection.readyState!==1){
+    res.status(503).json({status:'error', data:'disconnected'})
+    return;
+  }
+  res.json({ status: 'Healthy 🟢', database:'connected' });
 });
+
 app.use('/api/auth', authRouter);
 app.use('/api/events', eventsRouter);
 app.use('/admin', adminRouter);
